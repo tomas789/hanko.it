@@ -1,0 +1,216 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "hanko.it - Profesionální IT outsourcing a správa sítí" } = Astro.props;
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="cs">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	</head>
+	<body>
+        <div class="cursor-dot" id="cursor-dot"></div>
+        <div class="cursor-outline" id="cursor-outline"></div>
+
+        <header id="header">
+            <div class="container">
+                <a href="/" class="logo">hanko<span class="dot">.it</span></a>
+                <nav>
+                    <ul>
+                        <li><a href="/#home">Domů</a></li>
+                        <li><a href="/#services">Služby</a></li>
+                        <li class="dropdown">
+                            <a href="#">
+                                Obory
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/restaurace">Restaurace & Kavárny</a></li>
+                                <li><a href="/hotelnictvi">Hotely & Penziony</a></li>
+                                <li><a href="/skoly">Školy & Vzdělávání</a></li>
+                                <li><a href="/stavebnictvi">Stavebnictví</a></li>
+                                <li><a href="/energetika">Energetika</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/technologie">Technologie</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                    <div class="mobile-menu-btn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+		<main>
+			<slot />
+		</main>
+
+        <footer>
+            <div class="container footer-content">
+                <div class="footer-logo">hanko.it</div>
+                <div class="copyright">
+                    &copy; {new Date().getFullYear()} hanko.it. Všechna práva vyhrazena.
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Client-side script import
+            // In Astro we can just write the JS here or import it. 
+            // Since the original script used document.addEventListener('DOMContentLoaded'), we can adapt it.
+            
+            // Custom Cursor
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorOutline = document.getElementById('cursor-outline');
+            
+            if (window.matchMedia("(pointer: fine)").matches && cursorDot && cursorOutline) {
+                window.addEventListener('mousemove', (e) => {
+                    const posX = e.clientX;
+                    const posY = e.clientY;
+                    
+                    cursorDot.style.left = `${posX}px`;
+                    cursorDot.style.top = `${posY}px`;
+                    
+                    cursorOutline.animate({
+                        left: `${posX}px`,
+                        top: `${posY}px`
+                    }, { duration: 500, fill: "forwards" });
+                });
+
+                const interactiveElements = document.querySelectorAll('a, button, input, textarea, .service-card, .about-card');
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        document.body.classList.add('hovering');
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        document.body.classList.remove('hovering');
+                    });
+                });
+            } else if (cursorDot && cursorOutline) {
+                cursorDot.style.display = 'none';
+                cursorOutline.style.display = 'none';
+            }
+
+            // Header transparency on scroll
+            const header = document.getElementById('header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        header.style.background = 'rgba(11, 17, 32, 0.95)';
+                        header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+                    } else {
+                        header.style.background = 'rgba(11, 17, 32, 0.85)';
+                        header.style.boxShadow = 'none';
+                    }
+                });
+            }
+
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Type assertion for href access
+                    const href = (this as HTMLAnchorElement).getAttribute('href');
+                    if (href && href.length > 1) { // Only prevent default if it's a real anchor like #contact, not just #
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const headerOffset = 80;
+                            const elementPosition = target.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: "smooth"
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Intersection Observer
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatableElements = document.querySelectorAll('.service-card, .about-card, .section-header, .contact-info, .contact-form');
+            animatableElements.forEach(el => {
+                (el as HTMLElement).style.opacity = '0';
+                (el as HTMLElement).style.transform = 'translateY(20px)';
+                (el as HTMLElement).style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+
+            // Add animation style
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .animate-up {
+                    opacity: 1 !important;
+                    transform: translateY(0) !important;
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Mobile Menu Toggle
+            const mobileBtn = document.querySelector('.mobile-menu-btn');
+            const navUrl = document.querySelector('nav ul');
+            
+            if (mobileBtn && navUrl) {
+                mobileBtn.addEventListener('click', () => {
+                   navUrl.classList.toggle('mobile-active');
+                   mobileBtn.classList.toggle('active');
+                });
+                
+                // Close menu when clicking a link
+                navUrl.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navUrl.classList.remove('mobile-active');
+                        mobileBtn.classList.remove('active');
+                    });
+                });
+            }
+
+            // Form mock
+            const form = document.getElementById('contactForm') as HTMLFormElement;
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button');
+                    if(btn) {
+                        const originalText = btn.innerText;
+                        btn.innerText = 'Odesláno!';
+                        btn.style.backgroundColor = 'var(--color-primary-dark)';
+                        
+                        setTimeout(() => {
+                            btn.innerText = originalText;
+                            btn.style.backgroundColor = '';
+                            form.reset();
+                        }, 3000);
+                    }
+                });
+            }
+        </script>
+	</body>
+</html>

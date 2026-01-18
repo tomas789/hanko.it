@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Stabilní pokladní systémy a IT pro restaurace. Žádné výpadky během obědů. hanko.it - IT na pohodu.">
+    <title>IT pro Restaurace | hanko.it</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .hero-bg {
+            background-image: url('assets/images/hero_restaurant.png') !important;
+            /* Fallback generic hero if specific one is missing */
+            background-color: #0b1120;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <header id="header">
+        <div class="container">
+            <a href="index.html" class="logo">hanko<span class="dot">.it</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Domů</a></li>
+                    <li class="dropdown">
+                        <a href="#">
+                            Obory
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" style="margin-left: 4px;">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="restaurace.html">Restaurace & Kavárny</a></li>
+                            <li><a href="hotelnictvi.html">Hotely & Penziony</a></li>
+                            <li><a href="skoly.html">Školy & Vzdělávání</a></li>
+                            <li><a href="stavebnictvi.html">Stavebnictví</a></li>
+                            <li><a href="energetika.html">Energetika</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="technologie.html">Technologie</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg">
+                <div class="overlay"></div>
+            </div>
+            <div class="container hero-content">
+                <span class="hero-tag">IT pro Gastro</span>
+                <h1>Plná restaurace,<br>nulový stres.</h1>
+                <p class="hero-text">
+                    Když máte plno, nesmí spadnout kasa ani tiskárna v kuchyni.
+                    Monitorujeme vaše systémy, aby se obsluha mohla věnovat hostům, ne restartování routeru.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Chci klidný provoz</a>
+                    <a href="#solutions" class="btn btn-outline">Více informací</a>
+                </div>
+            </div>
+            <div class="scroll-down">
+                <div class="mouse"></div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="solutions" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Aby servírky neutíkaly</h2>
+                    <p>Fungující technologie dělají spokojený personál.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 2v20M2 12h20"></path>
+                                <path d="M12 2a10 10 0 0 1 10 10"></path>
+                            </svg>
+                        </div>
+                        <h3>Pokladna bez výpadků</h3>
+                        <p>Zajistíme stabilní síť pro vaše tablety a pokladní systémy. Žádné "ztracené objednávky" kvůli
+                            špatné Wi-Fi.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3>Guest Wi-Fi</h3>
+                        <p>Oddělená síť pro hosty s marketingovým portálem. Nechte hosty sdílet fotky jídel, aniž by
+                            zpomalovali provoz.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3>Záložní Připojení</h3>
+                        <p>Co když vypadne internet? Automaticky vás přepneme na záložní LTE linku, takže platby kartou
+                            projdou vždy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Balíčky pro Gastro</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <span style="font-size: 1.5rem; font-weight: 800; color: var(--color-text);">BISTRO</span>
+                        </div>
+                        <h3>Malý Podnik</h3>
+                        <p style="margin-bottom: 1rem; color: var(--color-text);">Kavárny a bistra.</p>
+                        <ul style="margin-bottom: 2rem;">
+                            <li>Správa 1x AP a Router</li>
+                            <li>Zabezpečení sítě</li>
+                            <li>Vzdálená podpora</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline"
+                            style="width: 100%; text-align: center; margin-left: 0;">Poptat cenu</a>
+                    </div>
+
+                    <div class="service-card"
+                        style="border-color: var(--color-primary); background: rgba(56, 189, 248, 0.05);">
+                        <div class="service-icon">
+                            <span style="font-size: 1.5rem; font-weight: 800;">RESTAURACE</span>
+                        </div>
+                        <h3>Plný Provoz</h3>
+                        <p style="margin-bottom: 1rem; color: var(--color-text);">Větší restaurace s terasou.</p>
+                        <ul style="margin-bottom: 2rem;">
+                            <li>Komplexní pokrytí Wi-Fi</li>
+                            <li>QoS pro pokladní systém (priorita)</li>
+                            <li>Záložní internet (LTE failover)</li>
+                            <li>Nonstop hotline</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary"
+                            style="width: 100%; text-align: center; margin-left: 0;">Doporučujeme</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Žádné prostoje v kuchyni</h2>
+                    <p>Napište nám.</p>
+                </div>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>hanko.it pro Restaurace</h3>
+
+                        <div class="info-item">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <a href="mailto:info@hanko.it">info@hanko.it</a>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <a href="tel:+420123456789">+420 123 456 789</a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" required placeholder=" ">
+                            <label for="name">Jméno a Příjmení</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required placeholder=" ">
+                            <label for="email">E-mail</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" required placeholder=" "></textarea>
+                            <label for="message">Zpráva</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Odeslat</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">hanko.it</div>
+            <div class="copyright">
+                &copy;
+                <script>document.write(new Date().getFullYear())</script> hanko.it. Všechna práva vyhrazena.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

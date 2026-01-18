@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Robustní IT pro stavební firmy. Propojení stavby a kanceláře, odolné technologie. hanko.it - IT na pohodu.">
+    <title>IT pro Stavebnictví | hanko.it</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .hero-bg {
+            background-image: url('assets/images/hero_construction.png') !important;
+            background-color: #0b1120;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <header id="header">
+        <div class="container">
+            <a href="index.html" class="logo">hanko<span class="dot">.it</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Domů</a></li>
+                    <li class="dropdown">
+                        <a href="#">
+                            Obory
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" style="margin-left: 4px;">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="restaurace.html">Restaurace & Kavárny</a></li>
+                            <li><a href="hotelnictvi.html">Hotely & Penziony</a></li>
+                            <li><a href="skoly.html">Školy & Vzdělávání</a></li>
+                            <li><a href="stavebnictvi.html">Stavebnictví</a></li>
+                            <li><a href="energetika.html">Energetika</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="technologie.html">Technologie</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg">
+                <div class="overlay"></div>
+            </div>
+            <div class="container hero-content">
+                <span class="hero-tag">IT pro Stavebnictví</span>
+                <h1>Stavba stojí.<br>Data tečou.</h1>
+                <p class="hero-text">
+                    Spojíme vaši centrálu se stavbou uprostřed pole. Projektová dokumentace přístupná odkudkoliv,
+                    odolné tablety a data v bezpečí.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Chci spojit stavbu s firmou</a>
+                    <a href="#solutions" class="btn btn-outline">Jak to děláme</a>
+                </div>
+            </div>
+            <div class="scroll-down">
+                <div class="mouse"></div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="solutions" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Kancelář v buňce</h2>
+                    <p>Stavbyvedoucí potřebuje online výkresy, ne papírování v sídle firmy.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Propojení Týmu</h3>
+                        <p>Sdílení velkých projektových dat (CAD/BIM) mezi architekty a stavbou v reálném čase. Bez
+                            zdlouhavého stahování.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Mobilita a Odolnost</h3>
+                        <p>Dodáme a spravujeme odolná zařízení, která přežijí prach a pády. LTE připojení kdekoliv.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <h3>Bezpečnost Dat</h3>
+                        <p>Když se ztratí tablet na stavbě, data smažeme na dálku. Vaše know-how a cenové nabídky
+                            zůstanou v bezpečí.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Balíčky pro Stavební firmy</h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <span style="font-size: 1.5rem; font-weight: 800; color: var(--color-text);">STAVBA</span>
+                        </div>
+                        <h3>Na Míru Projektu</h3>
+                        <p style="margin-bottom: 1rem; color: var(--color-text);">Dočasné zasíťování stavební buňky.</p>
+                        <ul style="margin-bottom: 2rem;">
+                            <li>LTE internet + Anténa</li>
+                            <li>Wi-Fi pro buňku</li>
+                            <li>Zabezpečená VPN do centrály</li>
+                            <li>Pronájem HW</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline"
+                            style="width: 100%; text-align: center; margin-left: 0;">Poptat cenu</a>
+                    </div>
+
+                    <div class="service-card"
+                        style="border-color: var(--color-primary); background: rgba(56, 189, 248, 0.05);">
+                        <div class="service-icon">
+                            <span style="font-size: 1.5rem; font-weight: 800;">FIRMA</span>
+                        </div>
+                        <h3>Centrála + Stavby</h3>
+                        <p style="margin-bottom: 1rem; color: var(--color-text);">Komplexní správa.</p>
+                        <ul style="margin-bottom: 2rem;">
+                            <li>Správa serverů pro CAD/BIM</li>
+                            <li>MDM (Správa mobilů a tabletů)</li>
+                            <li>Zálohování projektů</li>
+                            <li>Helpdesk pro stavbyvedoucí</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary"
+                            style="width: 100%; text-align: center; margin-left: 0;">Doporučujeme</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Postavíme vám pevné základy pro IT</h2>
+                    <p>Ozvěte se.</p>
+                </div>
+                <!-- Contact info placeholder reuse -->
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>hanko.it pro Stavaře</h3>
+                        <div class="info-item">
+                            <div class="icon">@</div>
+                            <a href="mailto:info@hanko.it">info@hanko.it</a>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" required placeholder=" ">
+                            <label for="name">Jméno</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" required placeholder=" ">
+                            <label for="email">E-mail</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" required placeholder=" "></textarea>
+                            <label for="message">Co stavíte?</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Odeslat</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">hanko.it</div>
+            <div class="copyright">
+                &copy;
+                <script>document.write(new Date().getFullYear())</script> hanko.it.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
